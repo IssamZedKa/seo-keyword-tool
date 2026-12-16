@@ -1,12 +1,91 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEO Keyword Cluster Tool | Issam</title><meta property="og:type" content="website"><meta property="og:title" content="SEO Keyword Cluster Tool | Issam"><meta property="og:description" content="SEO keyword cluster generator for e-commerce product listings."><meta property="og:image" content="https://issamzedka.github.io/seo-keyword-tool/cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://issamzedka.github.io/seo-keyword-tool/cover.jpg"><meta name="description" content="SEO keyword cluster generator by Issam">
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a120f;color:#fff}.wrap{max-width:1000px;margin:auto;padding:28px 18px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}.green{color:#00dc82}.card{background:#111a16;border:1px solid #234;border-radius:20px;padding:22px;margin:18px 0}label{display:block;margin:14px 0 6px;color:#bcd}input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#0e1512;color:#fff;font-size:1rem}button{background:#00c86e;color:#04150c;border:0;padding:16px 28px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:18px}pre{white-space:pre-wrap;background:#0e1512;border:1px solid #234;border-radius:14px;padding:16px;line-height:1.6}a{color:#00dc82}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.row{grid-template-columns:1fr}}</style></head>
-<body><div class="wrap"><p class="green"><b>SEO AUTOMATION DEMO</b></p><h1>SEO Keyword <span class="green">Cluster Tool</span></h1>
+<title>SEO Keyword Cluster Tool | Issam</title><meta name="description" content="SEO keyword cluster generator by Issam">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a120f;color:#fff}.wrap{max-width:1000px;margin:auto;padding:28px 18px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}.green{color:#00dc82}.card{background:#111a16;border:1px solid #234;border-radius:20px;padding:22px;margin:18px 0}label{display:block;margin:14px 0 6px;color:#bcd}input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#0e1512;color:#fff;font-size:1rem}button{background:#00c86e;color:#04150c;border:0;padding:16px 28px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:18px}pre{white-space:pre-wrap;background:#0e1512;border:1px solid #234;border-radius:14px;padding:16px;line-height:1.6}a{color:#00dc82}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.row{grid-template-columns:1fr}}*{box-sizing:border-box}html,body{overflow-x:hidden}input,select,textarea{max-width:100%;width:100%}
+/* i18n */
+.langbar{display:flex;justify-content:flex-end;flex-wrap:wrap;max-width:100%;margin-bottom:10px}
+.lang{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid #234;border-radius:999px;padding:3px;background:rgba(10,18,15,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:#bcd;font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;margin:0;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2}
+.lang button:hover{color:#00dc82}
+.lang button[aria-pressed="true"]{background:#00c86e;color:#04150c}
+.lang button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+pre{unicode-bidi:plaintext}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] label,[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea,[dir="rtl"] pre{text-align:start}
+[dir="rtl"] input[type="number"],[dir="rtl"] #wa{direction:ltr;text-align:left}
+
+@media(max-width:540px){.langbar{justify-content:center}.lang button{padding:6px 8px;font-size:.85rem}}
+</style></head>
+<body><div class="wrap"><div class="langbar"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div><p class="green"><b>SEO AUTOMATION DEMO</b></p><h1>SEO Keyword <span class="green">Cluster Tool</span></h1>
 <p>Built by <b>Issam</b> — SEO specialist (Semrush, Ahrefs, GA4, Search Console). Generate keyword clusters, page titles and internal-link ideas for any store category.</p>
 <div class="card"><label>Main keyword</label><input id="kw" value="gold rings">
-<div class="row"><div><label>City</label><input id="city" value="Dubai"></div><div><label>Language market</label><select id="m"><option>English + Arabic</option><option>English</option><option>Arabic</option></select></div></div>
+<div class="row"><div><label>City</label><input id="city" value="Dubai"></div><div><label>Language market</label><select id="m"><option value="English + Arabic">English + Arabic</option><option value="English">English</option><option value="Arabic">Arabic</option></select></div></div>
 <button onclick="gen()">Generate clusters ✨</button></div>
-<div class="card"><h2>Result</h2><pre id="out"></pre><button onclick="navigator.clipboard.writeText(out.textContent);this.textContent='Copied ✓'">Copy result</button></div>
+<div class="card"><h2>Result</h2><pre id="out"></pre><button onclick="navigator.clipboard.writeText(out.textContent);this.textContent=(window.__zedkaCopied||'Copied ✓')">Copy result</button></div>
 <p><a href="https://issamzedka.github.io/issam-services/">← Issam portfolio</a> · <a href="https://www.fiverr.com/issam_zedka">Work with me on Fiverr</a></p></div>
 <script>function gen(){if(navigator.vibrate)navigator.vibrate(30);const k=document.getElementById('kw').value,c=document.getElementById('city').value;
-out.textContent=`PRIMARY KEYWORD:\n${k} ${c}\n\nTRANSACTIONAL CLUSTER:\nbuy ${k} online ${c} · ${k} price ${c} · best ${k} UAE · ${k} near me\n\nINFORMATIONAL CLUSTER:\nhow to choose ${k} · ${k} size guide · ${k} care tips\n\nARABIC CLUSTER:\n${k} في ${c==='Dubai'?'دبي':c} · شراء ${k} أونلاين · سعر ${k} اليوم\n\nPAGE TITLE:\nBuy ${k} in ${c}, UAE — Best Prices & Fast Delivery\n\nINTERNAL LINKS:\nHomepage → ${k} category → Best sellers → Zero making charge → Gold Guide\n\nSEO CHECKLIST:\n✓ Unique meta title/description ✓ H1 with primary keyword ✓ Arabic + English versions ✓ Product schema ✓ Fast images 500×500 ✓ Internal links`;}gen();</script></body></html>
+const lang=window.__zedkaLang||'en';
+if(lang==='fr'){const cFr=c==='Dubai'?'Dubaï':c;
+out.textContent=`MOT-CLÉ PRINCIPAL :\n${k} ${cFr}\n\nGROUPE TRANSACTIONNEL :\nacheter ${k} en ligne à ${cFr} · prix ${k} ${cFr} · meilleur ${k} aux Émirats · ${k} près de chez moi\n\nGROUPE INFORMATIONNEL :\ncomment choisir ${k} · guide des tailles ${k} · conseils d'entretien ${k}\n\nGROUPE EN ARABE :\n${k} في ${c==='Dubai'?'دبي':c} · شراء ${k} أونلاين · سعر ${k} اليوم\n\nTITRE DE PAGE :\nAchetez ${k} à ${cFr}, Émirats arabes unis — Meilleurs prix et livraison rapide\n\nMAILLAGE INTERNE :\nAccueil → catégorie ${k} → Meilleures ventes → Sans frais de fabrication → Guide de l'or\n\nCHECKLIST SEO :\n✓ Méta-titre et méta-description uniques ✓ H1 avec le mot-clé principal ✓ Versions arabe et anglaise ✓ Données structurées produit ✓ Images rapides 500×500 ✓ Liens internes`;return;}
+if(lang==='ar'){const cAr=c==='Dubai'?'دبي':c;
+out.textContent=`الكلمة المفتاحية الرئيسية:\n${k} ${cAr}\n\nمجموعة نية الشراء:\nشراء ${k} أونلاين في ${cAr} · سعر ${k} في ${cAr} · أفضل ${k} في الإمارات · ${k} بالقرب مني\n\nالمجموعة المعلوماتية:\nكيفية اختيار ${k} · دليل مقاسات ${k} · نصائح العناية بـ${k}\n\nالمجموعة العربية:\n${k} في ${cAr} · شراء ${k} أونلاين · سعر ${k} اليوم\n\nعنوان الصفحة:\nاشترِ ${k} في ${cAr}، الإمارات — أفضل الأسعار وتوصيل سريع\n\nالروابط الداخلية:\nالرئيسية ← فئة ${k} ← الأكثر مبيعًا ← بدون مصنعية ← دليل الذهب\n\nقائمة التحقق SEO:\n✓ عنوان ووصف تعريفي فريدان ✓ عنوان H1 بالكلمة المفتاحية الرئيسية ✓ نسختان عربية وإنجليزية ✓ بيانات منظمة للمنتج ✓ صور سريعة 500×500 ✓ روابط داخلية`;return;}
+out.textContent=`PRIMARY KEYWORD:\n${k} ${c}\n\nTRANSACTIONAL CLUSTER:\nbuy ${k} online ${c} · ${k} price ${c} · best ${k} UAE · ${k} near me\n\nINFORMATIONAL CLUSTER:\nhow to choose ${k} · ${k} size guide · ${k} care tips\n\nARABIC CLUSTER:\n${k} في ${c==='Dubai'?'دبي':c} · شراء ${k} أونلاين · سعر ${k} اليوم\n\nPAGE TITLE:\nBuy ${k} in ${c}, UAE — Best Prices & Fast Delivery\n\nINTERNAL LINKS:\nHomepage → ${k} category → Best sellers → Zero making charge → Gold Guide\n\nSEO CHECKLIST:\n✓ Unique meta title/description ✓ H1 with primary keyword ✓ Arabic + English versions ✓ Product schema ✓ Fast images 500×500 ✓ Internal links`;}
+gen();</script>
+<script>
+(function(){
+var I18N={"fr": {"← Issam portfolio": "← Portfolio d'Issam", "Work with me on Fiverr": "Travailler avec moi sur Fiverr", "SEO AUTOMATION DEMO": "DÉMO D'AUTOMATISATION SEO", "SEO Keyword": "Groupes de mots-clés", "Cluster Tool": "SEO", "Built by": "Créé par", "— SEO specialist (Semrush, Ahrefs, GA4, Search Console). Generate keyword clusters, page titles and internal-link ideas for any store category.": "— spécialiste SEO (Semrush, Ahrefs, GA4, Search Console). Générez des groupes de mots-clés, des titres de pages et des idées de maillage interne pour n'importe quelle catégorie de boutique.", "Main keyword": "Mot-clé principal", "City": "Ville", "Language market": "Marché linguistique", "English + Arabic": "Anglais + arabe", "English": "Anglais", "Arabic": "Arabe", "Generate clusters ✨": "Générer les groupes ✨", "Result": "Résultat", "Copy result": "Copier le résultat"}, "ar": {"← Issam portfolio": "→ محفظة أعمال Issam", "Work with me on Fiverr": "العمل معي على Fiverr", "SEO AUTOMATION DEMO": "عرض توضيحي لالتشغيل التلقائي SEO", "SEO Keyword": "أداة تجميع", "Cluster Tool": "الكلمات المفتاحية", "Built by": "من إعداد", "— SEO specialist (Semrush, Ahrefs, GA4, Search Console). Generate keyword clusters, page titles and internal-link ideas for any store category.": "— متخصص في SEO (Semrush وAhrefs وGA4 وSearch Console). أنشئ مجموعات كلمات مفتاحية وعناوين صفحات وأفكارًا للروابط الداخلية لأي فئة في متجرك.", "Main keyword": "الكلمة المفتاحية الرئيسية", "City": "المدينة", "Language market": "السوق اللغوي", "English + Arabic": "الإنجليزية + العربية", "English": "الإنجليزية", "Arabic": "العربية", "Generate clusters ✨": "إنشاء المجموعات ✨", "Result": "النتيجة", "Copy result": "نسخ النتيجة"}};
+var META={"en": {"title": "SEO Keyword Cluster Tool | Issam", "desc": "SEO keyword cluster generator by Issam", "langLabel": "Language", "copied": "Copied ✓"}, "fr": {"title": "Outil de groupes de mots-clés SEO | Issam", "desc": "Générateur de groupes de mots-clés SEO par Issam : groupes transactionnels et informationnels, titres de pages et maillage interne.", "langLabel": "Langue", "copied": "Copié ✓"}, "ar": {"title": "أداة تجميع الكلمات المفتاحية SEO | Issam", "desc": "مولّد مجموعات الكلمات المفتاحية SEO من إعداد Issam: مجموعات نية شراء ومعلوماتية وعناوين صفحات وروابط داخلية.", "langLabel": "اللغة", "copied": "تم النسخ ✓"}};
+var nodes=[];
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+  var p=n.parentElement;
+  if(!p||p.closest('script,style,.lang,#out,textarea'))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;}});
+while(walker.nextNode()){var n=walker.currentNode;nodes.push({n:n,orig:n.nodeValue,key:n.nodeValue.trim().replace(/\s+/g,' ')});}
+var attrs=[];
+[].slice.call(document.querySelectorAll('[placeholder],[aria-label],[title]')).forEach(function(el){
+  if(el.closest('.lang'))return;
+  ['placeholder','aria-label','title'].forEach(function(a){
+    if(el.hasAttribute(a))attrs.push({el:el,a:a,orig:el.getAttribute(a),key:el.getAttribute(a).trim().replace(/\s+/g,' ')});
+  });
+});
+var copyBtns=[].slice.call(document.querySelectorAll('button')).filter(function(b){
+  return (b.getAttribute('onclick')||'').indexOf('clipboard')>=0;});
+copyBtns.forEach(function(b){b.dataset.copyLabel=b.textContent.trim();});
+var btns=[].slice.call(document.querySelectorAll('.lang button[data-lang]'));
+function setLang(l){
+  if(['en','fr','ar'].indexOf(l)<0)l='en';
+  window.__zedkaLang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  var dict=I18N[l]||{};
+  nodes.forEach(function(it){
+    if(l==='en'||!Object.prototype.hasOwnProperty.call(dict,it.key)){it.n.nodeValue=it.orig;}
+    else{var lead=it.orig.match(/^\s*/)[0],tail=it.orig.match(/\s*$/)[0];it.n.nodeValue=lead+dict[it.key]+tail;}
+  });
+  attrs.forEach(function(it){
+    if(l==='en'||!Object.prototype.hasOwnProperty.call(dict,it.key)){it.el.setAttribute(it.a,it.orig);}
+    else{it.el.setAttribute(it.a,dict[it.key]);}
+  });
+  var m=META[l];
+  document.title=m.title;
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',m.desc);
+  var sw=document.querySelector('.lang');if(sw)sw.setAttribute('aria-label',m.langLabel);
+  window.__zedkaCopied=m.copied;
+  var copiedSet=Object.keys(META).map(function(k){return META[k].copied;});
+  copyBtns.forEach(function(b){
+    if(copiedSet.indexOf(b.textContent.trim())>=0){
+      var lbl=b.dataset.copyLabel;
+      b.textContent=(l!=='en'&&Object.prototype.hasOwnProperty.call(dict,lbl))?dict[lbl]:lbl;
+    }
+  });
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+  try{localStorage.setItem('zedkaLang',l);}catch(e){}
+  if(typeof gen==='function'){try{gen();}catch(e){}}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');start=q||localStorage.getItem('zedkaLang')||'en';}catch(e){}
+setLang(start);
+})();
+</script>
+</body></html>
